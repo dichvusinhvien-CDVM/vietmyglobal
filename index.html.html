@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cơ Hội Việc Làm Nhật Bản — Cao Đẳng Việt Mỹ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAF8;color:#0F2A4A;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit}
+
+/* ── Tokens ─────────────────────────────────────────────────── */
+:root{
+  --green:  #1A6B3A;
+  --green2: #22883F;
+  --greenlt:#E8F5ED;
+  --navy:   #0F2A4A;
+  --navy2:  #1B3D66;
+  --sakura: #FFE8EF;
+  --sakura2:#FFDAE6;
+  --gold:   #C9952A;
+  --goldlt: #FFF3D6;
+  --white:  #FAFAF8;
+  --mist:   #8B9BB4;
+  --border: #E2E8F0;
+  --shadow: 0 2px 12px rgba(15,42,74,.08);
+  --shadow2:0 8px 32px rgba(15,42,74,.16);
+  --r:      12px;
+  --r-sm:   8px;
+}
+
+/* ── Petals animation ────────────────────────────────────────── */
+.petals-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;width:10px;height:10px;background:rgba(255,220,230,.7);border-radius:50% 0 50% 0;animation:fall linear infinite}
+@keyframes fall{
+  0%  {transform:translateY(-20px) rotate(0deg) translateX(0);opacity:.9}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(40px);opacity:0}
+}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  background:linear-gradient(135deg,#0F2A4A 0%,#1B3D66 50%,#1A6B3A 100%);
+  padding:60px 24px 80px;
+  color:#fff;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;
+  background:#FAFAF8;clip-path:ellipse(55% 100% at 50% 100%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500;
+  margin-bottom:20px;backdrop-filter:blur(4px);
+}
+.hero-badge span.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-family:'Noto Serif',Georgia,serif;
+  font-size:clamp(26px,5vw,48px);
+  font-weight:700;line-height:1.2;
+  margin-bottom:8px;
+}
+.hero-jp{font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.55);margin-bottom:16px}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.8);max-width:520px;margin:0 auto 28px}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .n{font-size:28px;font-weight:700;color:#4ade80}
+.hero-stat .l{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px}
+
+/* ── Sticky filter bar ───────────────────────────────────────── */
+.filter-bar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,250,248,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:12px 24px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.filter-bar label{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap}
+.filter-select{
+  flex:1;min-width:150px;max-width:220px;
+  padding:8px 32px 8px 12px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B9BB4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  appearance:none;font-size:13px;color:var(--navy);cursor:pointer;
+  transition:border-color .2s;
+}
+.filter-select:focus{outline:none;border-color:var(--green)}
+.search-box{
+  flex:1;min-width:180px;max-width:260px;
+  position:relative;
+}
+.search-box input{
+  width:100%;padding:8px 12px 8px 36px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-size:13px;color:var(--navy);background:#fff;
+  transition:border-color .2s;
+}
+.search-box input:focus{outline:none;border-color:var(--green)}
+.search-box::before{
+  content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-size:13px;pointer-events:none;
+}
+.filter-clear{
+  padding:8px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border);
+  background:#fff;font-size:13px;font-weight:500;color:var(--mist);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.filter-clear:hover{border-color:var(--green);color:var(--green)}
+.result-count{font-size:13px;color:var(--mist);margin-left:auto;white-space:nowrap}
+
+/* ── Main content ────────────────────────────────────────────── */
+.main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-head h2{font-size:20px;font-weight:700;color:var(--navy)}
+.section-head span{font-size:13px;color:var(--mist)}
+
+/* ── Job Grid ────────────────────────────────────────────────── */
+.job-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:16px;
+}
+
+/* ── Job Card ────────────────────────────────────────────────── */
+.job-card{
+  background:#fff;
+  border-radius:var(--r);
+  border:1.5px solid var(--border);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--green)}
+.job-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;
+}
+.job-card[data-cat="kỹ thuật"]::before{background:var(--green)}
+.job-card[data-cat="dịch vụ"]::before{background:#e879a0}
+.job-card[data-cat="nông nghiệp"]::before{background:var(--gold)}
+.job-card[data-cat="chế biến"]::before{background:#7c3aed}
+.job-card[data-cat="điều dưỡng"]::before{background:#0ea5e9}
+.job-card[data-cat="it"]::before{background:#f97316}
+
+.card-header{padding:16px 16px 12px 20px;display:flex;align-items:flex-start;gap:12px}
+.company-logo{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;border:1px solid var(--border);
+  background:var(--white);
+}
+.card-title-wrap{flex:1;min-width:0}
+.card-company{font-size:11px;font-weight:600;color:var(--mist);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.card-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-location{font-size:12px;color:var(--mist);margin-top:3px;display:flex;align-items:center;gap:4px}
+
+.card-badges{padding:0 16px 12px 20px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
+}
+.badge-cat-kt {background:var(--greenlt);color:var(--green)}
+.badge-cat-dv {background:#fde8f0;color:#be185d}
+.badge-cat-nn {background:var(--goldlt);color:#92400e}
+.badge-cat-cb {background:#ede9fe;color:#6d28d9}
+.badge-cat-dd {background:#e0f2fe;color:#0369a1}
+.badge-cat-it {background:#fff7ed;color:#c2410c}
+.badge-new{background:#dcfce7;color:#166534}
+.badge-hot{background:#fef2f2;color:#dc2626}
+
+.card-salary{
+  padding:10px 16px 10px 20px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.salary-val{font-size:16px;font-weight:700;color:var(--green)}
+.salary-sub{font-size:11px;color:var(--mist);margin-top:1px}
+.card-deadline{font-size:11px;color:var(--mist);text-align:right}
+.card-deadline strong{display:block;font-size:12px;color:var(--gold)}
+
+.card-body{padding:10px 16px 14px 20px;flex:1}
+.card-highlights{list-style:none;display:flex;flex-direction:column;gap:4px}
+.card-highlights li{
+  font-size:12px;color:#374151;display:flex;align-items:flex-start;gap:6px;line-height:1.4
+}
+.card-highlights li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+
+.card-footer{
+  padding:10px 16px 14px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);
+}
+.btn-detail{
+  padding:7px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
+  background:var(--green);color:#fff;border:none;cursor:pointer;
+  transition:background .2s;
+}
+.btn-detail:hover{background:var(--green2)}
+.quota-bar{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.quota-text{font-size:11px;color:var(--mist)}
+.quota-track{width:80px;height:5px;background:var(--border);border-radius:99px;overflow:hidden}
+.quota-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.quota-fill.warn{background:var(--gold)}
+.quota-fill.full{background:#ef4444}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:60px 20px;
+}
+.empty-state .emoji{font-size:48px;margin-bottom:12px}
+.empty-state p{color:var(--mist);font-size:15px}
+
+/* ── MODAL ───────────────────────────────────────────────────── */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);
+  z-index:200;overflow-y:auto;padding:20px;
+  animation:fadeIn .2s;
+}
+.modal-backdrop.open{display:flex;align-items:flex-start;justify-content:center}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:#fff;border-radius:16px;width:100%;max-width:680px;
+  overflow:hidden;animation:slideUp .25s;
+  margin:auto;position:relative;
+}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:50%;border:none;
+  background:rgba(0,0,0,.06);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;z-index:1;
+}
+.modal-close:hover{background:rgba(0,0,0,.12)}
+.modal-hero{
+  padding:28px 28px 20px;
+  background:linear-gradient(135deg,#0F2A4A,#1A6B3A);
+  color:#fff;
+}
+.modal-company-logo{
+  width:64px;height:64px;border-radius:14px;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.modal-company-name{font-size:13px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.modal-job-title{font-family:'Noto Serif',serif;font-size:22px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.modal-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.85}
+.modal-meta span{display:flex;align-items:center;gap:5px}
+
+.modal-body{padding:24px 28px}
+.modal-section{margin-bottom:20px}
+.modal-section h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;
+  display:flex;align-items:center;gap:7px}
+.modal-section h3::before{content:'';width:3px;height:14px;background:var(--green);border-radius:2px;display:block}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px}
+.info-item .lbl{font-size:11px;color:var(--mist);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.info-item .val{font-size:13px;font-weight:600;color:var(--navy)}
+.info-item .val.green{color:var(--green)}
+ul.req-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.req-list li{font-size:13px;color:#374151;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+ul.req-list li::before{content:'◆';color:var(--green);font-size:9px;margin-top:4px;flex-shrink:0}
+
+/* ── Register Form ───────────────────────────────────────────── */
+.form-section{background:var(--greenlt);border-radius:var(--r);padding:20px;margin-top:4px}
+.form-section h3{font-size:15px;font-weight:700;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-field{display:flex;flex-direction:column;gap:4px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:12px;font-weight:600;color:var(--navy)}
+.form-field input,.form-field select,.form-field textarea{
+  padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-size:13px;color:var(--navy);background:#fff;transition:border-color .2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  outline:none;border-color:var(--green)
+}
+.form-field textarea{resize:vertical;min-height:72px}
+.btn-submit{
+  width:100%;padding:13px;margin-top:12px;
+  background:var(--green);color:#fff;border:none;border-radius:var(--r-sm);
+  font-size:15px;font-weight:700;cursor:pointer;
+  transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:hover{background:var(--green2)}
+.form-note{font-size:11px;color:var(--mist);text-align:center;margin-top:8px}
+
+/* ── Toast ───────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--navy);color:#fff;padding:14px 20px;
+  border-radius:var(--r-sm);font-size:14px;font-weight:500;
+  box-shadow:var(--shadow2);transform:translateY(80px);opacity:0;
+  transition:all .35s;display:flex;align-items:center;gap:10px;
+  max-width:340px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:20px}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media(max-width:640px){
+  .hero{padding:44px 16px 68px}
+  .filter-bar{padding:10px 14px;gap:8px}
+  .filter-select,.search-box{max-width:100%;min-width:0;flex:1 1 calc(50% - 4px)}
+  .result-count{display:none}
+  .main{padding:20px 14px 48px}
+  .job-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .modal{border-radius:16px 16px 0 0;margin:auto 0 0}
+  .modal-backdrop{padding:0;align-items:flex-end}
+  .hero-stats{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .petal,.job-card,.modal,.toast{animation:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PETALS ANIMATION -->
+<div class="petals-wrap" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span>Đang cập nhật đơn mới</div>
+  <p class="hero-jp">日本就職情報 · NHẬT BẢN</p>
+  <h1>Cơ Hội Việc Làm<br>Tại Nhật Bản</h1>
+  <p class="hero-sub">Tổng hợp đơn tuyển dụng chính thức từ các đối tác doanh nghiệp Nhật Bản — dành riêng cho sinh viên Cao đẳng Việt Mỹ</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n" id="stat-jobs">0</div><div class="l">Đơn tuyển dụng</div></div>
+    <div class="hero-stat"><div class="n" id="stat-companies">0</div><div class="l">Công ty đối tác</div></div>
+    <div class="hero-stat"><div class="n" id="stat-slots">0</div><div class="l">Chỉ tiêu còn lại</div></div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Tìm tên công việc, công ty...">
+  </div>
+  <select class="filter-select" id="filter-cat">
+    <option value="">Tất cả ngành nghề</option>
+    <option value="kỹ thuật">🔧 Kỹ thuật / Cơ khí</option>
+    <option value="chế biến">🏭 Chế biến / Lắp ráp</option>
+    <option value="dịch vụ">🏨 Dịch vụ / Khách sạn</option>
+    <option value="nông nghiệp">🌾 Nông nghiệp</option>
+    <option value="điều dưỡng">🏥 Điều dưỡng / Y tế</option>
+    <option value="it">💻 IT / Công nghệ</option>
+  </select>
+  <select class="filter-select" id="filter-salary">
+    <option value="">Tất cả mức lương</option>
+    <option value="160">Trên 160,000 ¥/tháng</option>
+    <option value="180">Trên 180,000 ¥/tháng</option>
+    <option value="200">Trên 200,000 ¥/tháng</option>
+  </select>
+  <select class="filter-select" id="filter-city">
+    <option value="">Tất cả tỉnh thành</option>
+    <option value="Tokyo">Tokyo</option>
+    <option value="Osaka">Osaka</option>
+    <option value="Aichi">Aichi</option>
+    <option value="Kanagawa">Kanagawa</option>
+    <option value="Fukuoka">Fukuoka</option>
+  </select>
+  <button class="filter-clear" onclick="clearFilters()">✕ Xóa lọc</button>
+  <span class="result-count" id="result-count"></span>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <div class="section-head">
+    <h2>Đơn tuyển dụng đang mở</h2>
+    <span id="count-label"></span>
+  </div>
+  <div class="job-grid" id="job-grid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🎉</span>
+  <span id="toast-msg">Đã gửi đăng ký thành công!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA — Mẫu dữ liệu demo (thêm/sửa đơn tại đây)
+// ═══════════════════════════════════════════════════════════════
+const JOBS = [
+  {
+    id:1, emoji:"⚙️",
+    company:"Yamamoto Manufacturing Co.", city:"Aichi",
+    title:"Kỹ thuật viên sản xuất linh kiện ô tô",
+    category:"kỹ thuật",
+    salary:178000, salaryText:"178,000 ¥", salaryNote:"+ OT ~30,000 ¥",
+    deadline:"30/07/2025", isNew:true, isHot:false,
+    quota:10, quotaFilled:3,
+    highlights:["Bao ở tập thể + 3 bữa ăn/ngày","Hỗ trợ vé máy bay 1 chiều","Tăng lương sau 6 tháng đánh giá"],
+    details:{
+      address:"Thành phố Toyota, tỉnh Aichi",
+      duration:"3 năm (gia hạn được)",
+      start:"Tháng 10/2025",
+      japanese:"N4 trở lên (hỗ trợ học trước khi đi)",
+      age:"18–30 tuổi",
+      gender:"Nam/Nữ",
+      education:"Cao đẳng trở lên (ưu tiên ngành CK/OTO)",
+      worktime:"8h–17h, thứ 2–thứ 6 (OT khi cần)",
+      insurance:"BHYT, BHXH đầy đủ theo luật Nhật",
+      description:"Làm việc tại dây chuyền sản xuất và kiểm tra chất lượng linh kiện ô tô. Môi trường làm việc hiện đại, có phiên dịch Việt–Nhật hỗ trợ.",
+      requirements:["Tốt nghiệp Cao đẳng trở lên","Sức khỏe tốt, không bệnh mãn tính","N4 tiếng Nhật (có thể học trước khi đi)","Chưa có tiền án tiền sự"],
+    }
+  },
+  {
+    id:2, emoji:"🍚",
+    company:"Hokkaido Agri Farm", city:"Hokkaido",
+    title:"Nhân viên nông trại — chăm sóc rau củ quả",
+    category:"nông nghiệp",
+    salary:160000, salaryText:"160,000 ¥", salaryNote:"Bao ăn ở",
+    deadline:"15/08/2025", isNew:false, isHot:true,
+    quota:15, quotaFilled:11,
+    highlights:["Bao toàn bộ ăn ở tại nông trại","Không yêu cầu kinh nghiệm","Phù hợp ngành Dược/Điều dưỡng"],
+    details:{
+      address:"Tỉnh Hokkaido (vùng nông thôn yên tĩnh)",
+      duration:"1 năm – 3 năm",
+      start:"Tháng 09/2025",
+      japanese:"N5 (học cơ bản 3 tháng trước khi đi)",
+      age:"18–28 tuổi",
+      gender:"Nam/Nữ",
+      education:"Tốt nghiệp THPT trở lên",
+      worktime:"06h–15h, có ngày nghỉ cuối tuần",
+      insurance:"Bảo hiểm nông nghiệp Nhật Bản",
+      description:"Làm việc tại nông trại hữu cơ: trồng, chăm sóc và thu hoạch rau củ. Không khí trong lành, phù hợp SV yêu thiên nhiên.",
+      requirements:["Có sức khỏe tốt","Chịu khó làm việc ngoài trời","N5 tiếng Nhật hoặc sẵn sàng học","Không dị ứng phân bón, hóa chất nông nghiệp"],
+    }
+  },
+  {
+    id:3, emoji:"🏨",
+    company:"Osaka Hotel & Resort Group", city:"Osaka",
+    title:"Nhân viên phục vụ khách sạn 4 sao",
+    category:"dịch vụ",
+    salary:185000, salaryText:"185,000 ¥", salaryNote:"+ tips + thưởng",
+    deadline:"20/07/2025", isNew:true, isHot:true,
+    quota:8, quotaFilled:5,
+    highlights:["Phù hợp SV ngành Quản trị KS","Đồng phục và đào tạo miễn phí","Cơ hội thăng tiến lên Supervisor"],
+    details:{
+      address:"Quận Namba, thành phố Osaka",
+      duration:"2–3 năm",
+      start:"Tháng 08/2025",
+      japanese:"N3 trở lên (giao tiếp trực tiếp với khách)",
+      age:"18–32 tuổi",
+      gender:"Nam/Nữ (nữ ưu tiên)",
+      education:"Cao đẳng Quản trị Khách sạn / Du lịch",
+      worktime:"Ca xoay 3 ca, nghỉ 2 ngày/tuần",
+      insurance:"BHYT, BHXH + bảo hiểm tai nạn",
+      description:"Phục vụ phòng, lễ tân và F&B tại resort 4 sao ở trung tâm Osaka. Môi trường chuyên nghiệp, nhiều cơ hội học hỏi phong cách phục vụ Nhật Bản.",
+      requirements:["Tốt nghiệp ngành QTKS/Du lịch","N3 tiếng Nhật","Ngoại hình sáng, nụ cười thân thiện","Làm việc ca xoay được"],
+    }
+  },
+  {
+    id:4, emoji:"🏥",
+    company:"Kanagawa Care Facility", city:"Kanagawa",
+    title:"Thực tập sinh điều dưỡng / hộ lý",
+    category:"điều dưỡng",
+    salary:195000, salaryText:"195,000 ¥", salaryNote:"+ phụ cấp đêm",
+    deadline:"31/07/2025", isNew:false, isHot:false,
+    quota:6, quotaFilled:2,
+    highlights:["Ưu tiên SV ngành Điều dưỡng","Hỗ trợ thi chứng chỉ Kaigo Fukushishi","Lộ trình định cư rõ ràng"],
+    details:{
+      address:"Thành phố Yokohama, tỉnh Kanagawa",
+      duration:"3–5 năm (theo visa đặc định)",
+      start:"Tháng 11/2025",
+      japanese:"N3 (bắt buộc — giao tiếp với bệnh nhân cao tuổi)",
+      age:"18–35 tuổi",
+      gender:"Nam/Nữ",
+      education:"Cao đẳng Điều dưỡng",
+      worktime:"Ca xoay 8h, nghỉ phép đầy đủ",
+      insurance:"BHYT, BHXH đầy đủ + hỗ trợ nhà ở",
+      description:"Hỗ trợ chăm sóc người cao tuổi tại cơ sở dưỡng lão. Cơ hội nhận chứng chỉ quốc gia Nhật Bản về chăm sóc sức khỏe.",
+      requirements:["Tốt nghiệp Cao đẳng Điều dưỡng","N3 tiếng Nhật","Kiên nhẫn, tỉ mỉ, yêu nghề","Không dị ứng với người cao tuổi"],
+    }
+  },
+  {
+    id:5, emoji:"🔩",
+    company:"Fujitec Electronics Osaka", city:"Osaka",
+    title:"Công nhân lắp ráp bảng mạch điện tử",
+    category:"chế biến",
+    salary:168000, salaryText:"168,000 ¥", salaryNote:"Ca ngày/đêm",
+    deadline:"10/08/2025", isNew:false, isHot:false,
+    quota:20, quotaFilled:8,
+    highlights:["Phù hợp SV CNTT / Điện tử","Làm việc trong nhà, điều hòa 24/7","Phụ cấp ca đêm 25%"],
+    details:{
+      address:"Khu công nghiệp Sakai, Osaka",
+      duration:"3 năm",
+      start:"Tháng 09/2025",
+      japanese:"N5 (đủ nghe hướng dẫn an toàn)",
+      age:"18–30 tuổi",
+      gender:"Nam/Nữ",
+      education:"Tốt nghiệp THPT / Cao đẳng kỹ thuật",
+      worktime:"3 ca luân phiên 8h, thứ 2–thứ 6",
+      insurance:"BHYT, BHXH + phụ cấp ca đêm",
+      description:"Lắp ráp và kiểm tra bảng mạch điện tử cho thiết bị điện gia dụng. Môi trường phòng sạch, thao tác tỉ mỉ.",
+      requirements:["Có kiến thức cơ bản về điện/điện tử","Khéo tay, tập trung cao","N5 tiếng Nhật","Sức khỏe tốt, không màu sắc mù"],
+    }
+  },
+  {
+    id:6, emoji:"💻",
+    company:"NTT Data Vietnam Desk", city:"Tokyo",
+    title:"Kỹ sư IT — kiểm thử phần mềm (Tester)",
+    category:"it",
+    salary:230000, salaryText:"230,000 ¥", salaryNote:"Tăng ca linh hoạt",
+    deadline:"05/08/2025", isNew:true, isHot:true,
+    quota:5, quotaFilled:1,
+    highlights:["Phù hợp SV CNTT tốt nghiệp Xuất sắc","Làm việc văn phòng, không phải xưởng","Tiếng Anh + Nhật N3 ưu tiên"],
+    details:{
+      address:"Chiyoda, Tokyo (gần ga JR)",
+      duration:"3 năm (xét visa Kỹ sư sau 3 năm)",
+      start:"Tháng 10/2025",
+      japanese:"N3 (giao tiếp nội bộ tiếng Nhật)",
+      age:"18–28 tuổi",
+      gender:"Nam/Nữ",
+      education:"Cao đẳng / ĐH Công nghệ thông tin",
+      worktime:"09h–18h thứ 2–thứ 6, WFH 2 ngày/tuần",
+      insurance:"Đầy đủ theo luật Nhật + bổ sung tư nhân",
+      description:"Viết test case, kiểm thử phần mềm hệ thống ngân hàng và bảo hiểm. Môi trường Agile, mentor người Nhật và senpai Việt.",
+      requirements:["Cao đẳng CNTT trở lên","N3 tiếng Nhật hoặc TOEIC 600+","Có nền tảng lập trình cơ bản","Chịu áp lực deadline"],
+    }
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER LOGIC
+// ═══════════════════════════════════════════════════════════════
+const BADGE_CLASS = {
+  'kỹ thuật':'badge-cat-kt','dịch vụ':'badge-cat-dv',
+  'nông nghiệp':'badge-cat-nn','chế biến':'badge-cat-cb',
+  'điều dưỡng':'badge-cat-dd','it':'badge-cat-it'
+};
+const CAT_LABEL = {
+  'kỹ thuật':'🔧 Kỹ thuật','dịch vụ':'🏨 Dịch vụ',
+  'nông nghiệp':'🌾 Nông nghiệp','chế biến':'🏭 Chế biến',
+  'điều dưỡng':'🏥 Điều dưỡng','it':'💻 IT'
+};
+
+function getQuotaStatus(job) {
+  const pct = (job.quotaFilled / job.quota) * 100;
+  const rem = job.quota - job.quotaFilled;
+  return { pct, rem, cls: pct >= 90 ? 'full' : pct >= 70 ? 'warn' : '' };
+}
+
+function renderCard(job) {
+  const { pct, rem, cls } = getQuotaStatus(job);
+  return `
+  <div class="job-card" data-cat="${job.category}" data-id="${job.id}" onclick="openModal(${job.id})">
+    <div class="card-header">
+      <div class="company-logo">${job.emoji}</div>
+      <div class="card-title-wrap">
+        <div class="card-company">${job.company}</div>
+        <div class="card-title">${job.title}</div>
+        <div class="card-location">📍 ${job.city}</div>
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge ${BADGE_CLASS[job.category] || ''}">${CAT_LABEL[job.category] || job.category}</span>
+      ${job.isNew ? '<span class="badge badge-new">✨ Mới</span>' : ''}
+      ${job.isHot ? '<span class="badge badge-hot">🔥 Hot</span>' : ''}
+    </div>
+    <div class="card-salary">
+      <div>
+        <div class="salary-val">${job.salaryText}<span style="font-size:12px;font-weight:400;color:var(--mist)">/tháng</span></div>
+        <div class="salary-sub">${job.salaryNote}</div>
+      </div>
+      <div class="card-deadline">
+        <div>Hết hạn</div>
+        <strong>${job.deadline}</strong>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="card-highlights">
+        ${job.highlights.map(h => `<li>${h}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="card-footer">
+      <button class="btn-detail">Xem chi tiết & Đăng ký</button>
+      <div class="quota-bar">
+        <div class="quota-text">${rem > 0 ? `Còn ${rem}/${job.quota} chỉ tiêu` : 'Hết chỉ tiêu'}</div>
+        <div class="quota-track"><div class="quota-fill ${cls}" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('job-grid');
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="emoji">🔍</div><p>Không tìm thấy đơn phù hợp.<br>Thử thay đổi bộ lọc nhé!</p></div>`;
+  } else {
+    grid.innerHTML = list.map(renderCard).join('');
+  }
+  document.getElementById('result-count').textContent = `${list.length} đơn`;
+  document.getElementById('count-label').textContent = `${list.length} đơn phù hợp`;
+}
+
+function filterJobs() {
+  const q    = document.getElementById('search').value.toLowerCase().trim();
+  const cat  = document.getElementById('filter-cat').value;
+  const sal  = parseInt(document.getElementById('filter-salary').value) || 0;
+  const city = document.getElementById('filter-city').value;
+  const result = JOBS.filter(j =>
+    (!q    || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q)) &&
+    (!cat  || j.category === cat) &&
+    (!sal  || j.salary >= sal * 1000) &&
+    (!city || j.city === city)
+  );
+  renderGrid(result);
+}
+
+function clearFilters() {
+  document.getElementById('search').value = '';
+  document.getElementById('filter-cat').value = '';
+  document.getElementById('filter-salary').value = '';
+  document.getElementById('filter-city').value = '';
+  renderGrid(JOBS);
+}
+
+// ── Modal ────────────────────────────────────────────────────────
+function openModal(id) {
+  const job = JOBS.find(j => j.id === id);
+  if (!job) return;
+  const d = job.details;
+  const infoItems = [
+    ['📍 Địa điểm', d.address, false],
+    ['⏳ Thời hạn', d.duration, false],
+    ['🗓 Bắt đầu', d.start, false],
+    ['🗣 Tiếng Nhật', d.japanese, false],
+    ['🎂 Độ tuổi', d.age, false],
+    ['👤 Giới tính', d.gender, false],
+    ['🎓 Học vấn', d.education, false],
+    ['⏰ Giờ làm', d.worktime, false],
+    ['💰 Mức lương', job.salaryText + ' ' + job.salaryNote, true],
+    ['🛡 Bảo hiểm', d.insurance, false],
+  ];
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-hero">
+      <div class="modal-company-logo">${job.emoji}</div>
+      <div class="modal-company-name">${job.company}</div>
+      <div class="modal-job-title">${job.title}</div>
+      <div class="modal-meta">
+        <span>📍 ${job.city}</span>
+        <span>💰 ${job.salaryText}/tháng</span>
+        <span>📅 Hết hạn: ${job.deadline}</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h3>Mô tả công việc</h3>
+        <p style="font-size:14px;color:#374151;line-height:1.7">${d.description}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Thông tin chi tiết</h3>
+        <div class="info-grid">
+          ${infoItems.map(([lbl,val,grn]) => `
+          <div class="info-item">
+            <div class="lbl">${lbl}</div>
+            <div class="val${grn?' green':''}">${val}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="modal-section">
+        <h3>Yêu cầu ứng viên</h3>
+        <ul class="req-list">
+          ${d.requirements.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="form-section">
+        <h3>✋ Đăng ký quan tâm</h3>
+        <form onsubmit="submitForm(event,'${job.title}','${job.company}')">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>MSSV *</label>
+              <input type="text" name="mssv" placeholder="VD: 62232320001" required>
+            </div>
+            <div class="form-field">
+              <label>Họ và tên *</label>
+              <input type="text" name="name" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-field">
+              <label>Email trường *</label>
+              <input type="email" name="email" placeholder="mssv@caodangvietmy.edu.vn" required>
+            </div>
+            <div class="form-field">
+              <label>Số điện thoại *</label>
+              <input type="tel" name="phone" placeholder="0901234567" required>
+            </div>
+            <div class="form-field">
+              <label>Ngành học</label>
+              <select name="nganh">
+                <option>Chọn ngành...</option>
+                <option>Công nghệ kỹ thuật ô tô</option>
+                <option>CNTT ứng dụng phần mềm</option>
+                <option>Thiết kế đồ họa</option>
+                <option>Quản trị khách sạn</option>
+                <option>Quản trị doanh nghiệp</option>
+                <option>Điều dưỡng</option>
+                <option>Dược</option>
+                <option>Quan hệ công chúng</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Trình độ tiếng Nhật</label>
+              <select name="japanese">
+                <option>Chưa biết</option>
+                <option>N5 (cơ bản)</option>
+                <option>N4</option>
+                <option>N3</option>
+                <option>N2 trở lên</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Câu hỏi / Ghi chú thêm</label>
+              <textarea name="note" placeholder="Ví dụ: Em muốn biết thêm về điều kiện ở..."></textarea>
+            </div>
+          </div>
+          <input type="hidden" name="job" value="${job.title}">
+          <input type="hidden" name="company" value="${job.company}">
+          <button type="submit" class="btn-submit">
+            🚀 Gửi đăng ký quan tâm
+          </button>
+          <p class="form-note">Thông tin sẽ được gửi về phòng Dịch vụ Sinh viên.<br>DVSV sẽ liên hệ bạn trong vòng 1–2 ngày làm việc.</p>
+        </form>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Form submit (Google Forms hoặc mailto) ───────────────────────
+function submitForm(e, jobTitle, company) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  // Tạo nội dung mailto để gửi về email DVSV
+  const body = encodeURIComponent(
+    `=== ĐĂNG KÝ QUAN TÂM VIỆC LÀM NHẬT BẢN ===\n`+
+    `Đơn: ${fd.get('job')} — ${fd.get('company')}\n`+
+    `MSSV: ${fd.get('mssv')}\n`+
+    `Họ tên: ${fd.get('name')}\n`+
+    `Email: ${fd.get('email')}\n`+
+    `SĐT: ${fd.get('phone')}\n`+
+    `Ngành: ${fd.get('nganh')}\n`+
+    `Tiếng Nhật: ${fd.get('japanese')}\n`+
+    `Ghi chú: ${fd.get('note')}\n`
+  );
+  // Thay email bên dưới thành email DVSV thực tế
+  window.open(`mailto:dichvusinhvien@caodangvietmy.edu.vn?subject=ĐĂNG KÝ NHẬT BẢN — ${fd.get('mssv')} — ${jobTitle}&body=${body}`);
+  closeModal();
+  showToast(`✅ Đã mở email! Kiểm tra và gửi để hoàn tất đăng ký.`);
+  e.target.reset();
+}
+
+// ── Toast ─────────────────────────────────────────────────────────
+function showToast(msg, duration=4000) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── Stats counter animation ───────────────────────────────────────
+function animateCount(id, target) {
+  let cur = 0; const step = Math.ceil(target/30);
+  const el = document.getElementById(id);
+  const t = setInterval(() => {
+    cur = Math.min(cur+step, target);
+    el.textContent = cur + (id==='stat-slots'?'':'+');
+    if(cur >= target) clearInterval(t);
+  }, 40);
+}
+
+// ── Petals ────────────────────────────────────────────────────────
+function createPetals() {
+  const wrap = document.getElementById('petals');
+  const hero = document.querySelector('.hero');
+  for(let i=0; i<16; i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    const left = Math.random()*100;
+    const delay = Math.random()*8;
+    const dur   = 6 + Math.random()*6;
+    const size  = 7 + Math.random()*8;
+    p.style.cssText=`left:${left}%;width:${size}px;height:${size}px;animation-delay:${delay}s;animation-duration:${dur}s`;
+    wrap.appendChild(p);
+  }
+  hero.appendChild(wrap);
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderGrid(JOBS);
+  const totalSlots = JOBS.reduce((s,j) => s + (j.quota - j.quotaFilled), 0);
+  animateCount('stat-jobs', JOBS.length);
+  animateCount('stat-companies', new Set(JOBS.map(j=>j.company)).size);
+  animateCount('stat-slots', totalSlots);
+  createPetals();
+
+  // Filter events
+  ['search','filter-cat','filter-salary','filter-city'].forEach(id =>
+    document.getElementById(id).addEventListener('input', filterJobs)
+  );
+  // Close modal on Esc
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal({target:document.getElementById('modal')}) });
+});
+</script>
+</body>
+</html>
